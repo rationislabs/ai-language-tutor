@@ -89,13 +89,14 @@
     const fresh = Object.keys(c.words).filter((k) => !known.has(k)).sort((a, b) => rank(a) - rank(b)).slice(0, 5);
     if (!fresh.length) return void (aiNote = "No new words left in this language's list.");
     const lastDone = stories.filter((s) => progress.done.includes(s.id)).at(-1);
+    const l = lang; // the learner may switch language while the AI writes
     aiBusy = true;
     aiNote = "";
     try {
       const { story, note } = await generateStory(
         { ...ai, key: loadKey() },
         {
-          lang,
+          lang: l,
           level: lastDone?.level ?? stories[0]?.level ?? "A1",
           help: settings.help,
           known: [...known].sort((a, b) => rank(a) - rank(b)).slice(0, 300),
@@ -104,8 +105,14 @@
         c,
         `ai-${Date.now()}`,
       );
+      if (l !== lang) {
+        // `generated` is now the other language's list: save to the story's own
+        await store!.saveStories(l, [...(await store!.stories(l)), story]);
+        aiNote = `New story saved for ${l}: ${story.title}`;
+        return;
+      }
       generated = [...generated, story];
-      await store!.saveStories(lang, $state.snapshot(generated));
+      await store!.saveStories(l, $state.snapshot(generated));
       aiNote = note ?? `New story: ${story.title}`;
     } catch (e) {
       aiNote = e instanceof AiError ? e.message : MESSAGES.bad;
