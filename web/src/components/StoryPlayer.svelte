@@ -108,13 +108,13 @@
         {#each segments(s.text) as part, i (i)}{#if part.word}<button class="word" onclick={() => gloss(part.text)}>{part.text}</button>{:else}{part.text}{/if}{/each}
       </p>
       <div class="row"><button onclick={explain}>Explain this sentence</button></div>
-      {#if tip}<p aria-live="polite">{tip}</p>{/if}
+      <div aria-live="polite">{#if tip}<p>{tip}</p>{/if}</div>
     {/if}
     <div class="row">
-      <button onclick={() => step(-1)} disabled={at === 0}>◀</button>
+      <button onclick={() => step(-1)} disabled={at === 0} aria-label="Previous sentence">◀</button>
       <button class="primary" onclick={() => { run++; say(); }}>▶ Play</button>
       <button onclick={playAll}>▶ Play all</button>
-      <button onclick={() => step(1)} disabled={at === story.sentences.length - 1}>▶▶</button>
+      <button onclick={() => step(1)} disabled={at === story.sentences.length - 1} aria-label="Next sentence">▶▶</button>
       <label class="row">Speed
         <select bind:value={rate}><option value={0.75}>0.75×</option><option value={1}>1×</option></select>
       </label>

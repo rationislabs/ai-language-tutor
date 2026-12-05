@@ -28,7 +28,7 @@
   const next = $derived(stories.find((s) => !done.includes(s.id)));
 </script>
 
-{#if notice}<p class="card" aria-live="polite">{notice}</p>{/if}
+<div aria-live="polite">{#if notice}<p class="card">{notice}</p>{/if}</div>
 
 <p class="muted">Streak: {streakDays} days · {Math.round(minutes)} minutes listened · {done.length}/{stories.length} stories</p>
 
@@ -44,14 +44,14 @@
   <div class="row">
     <button onclick={onGenerate} disabled={aiBusy}>{aiBusy ? "Writing a story…" : "✨ New story with your AI"}</button>
   </div>
-  {#if aiNote}<p aria-live="polite">{aiNote}</p>{/if}
+  <div aria-live="polite">{#if aiNote}<p>{aiNote}</p>{/if}</div>
 {/if}
 
 <ul style="list-style: none; padding: 0">
   {#each stories as s (s.id)}
     <li>
       <button class="card" style="width: 100%; text-align: left" onclick={() => onOpen(s)}>
-        {done.includes(s.id) ? "✓" : "○"} {s.title} <span class="muted">· {s.level}{s.generated ? " · AI" : ""}</span>
+        <span aria-hidden="true">{done.includes(s.id) ? "✓" : "○"}</span><span class="sr-only">{done.includes(s.id) ? "done:" : "not done:"}</span> {s.title} <span class="muted">· {s.level}{s.generated ? " · AI" : ""}</span>
       </button>
     </li>
   {/each}

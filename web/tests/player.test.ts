@@ -57,3 +57,12 @@ describe("StoryPlayer play all", () => {
     expect(vi.mocked(play).mock.calls.map((c) => c[0])).toEqual(["hu/a.mp3", "hu/b.mp3"]);
   });
 });
+
+describe("StoryPlayer accessible names", () => {
+  it("the step buttons say what they do, not their glyphs", () => {
+    voices([{ lang: "hu-HU" }]);
+    show();
+    expect(screen.getByRole("button", { name: "Previous sentence" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Next sentence" })).toBeTruthy();
+  });
+});

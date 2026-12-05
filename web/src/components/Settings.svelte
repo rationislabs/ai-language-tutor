@@ -92,7 +92,7 @@
     <button onclick={test} disabled={!key || !a.model}>Test connection</button>
     <button onclick={forget}>Forget key</button>
   </div>
-  {#if status}<p aria-live="polite">{status}</p>{/if}
+  <div aria-live="polite">{#if status}<p>{status}</p>{/if}</div>
 </section>
 
 <section class="card">

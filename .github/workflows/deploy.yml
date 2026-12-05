@@ -49,7 +49,7 @@ jobs:
       - working-directory: tools
         run: uv sync --frozen --group audio && uv run python -m tutortools build
       - working-directory: web
-        run: npm ci && npm run build
+        run: npm ci && npm test && npm run check && npm run build # never ship what CI would fail
       - working-directory: web
         run: npx wrangler pages deploy dist --project-name="$PROJECT" --branch=main # from the lockfile
         env:
